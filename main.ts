@@ -25,8 +25,13 @@ const ENTRY = LINES.join("\n");
 
 // The gate allows 1–1000 characters of UTF-8 text, not only whitespace — so
 // the program checks its own text before writing it, and refuses to emit
-// anything that could fail the gate.
+// anything that could fail the gate. It also checks the shape: one intro
+// line plus exactly one routine per day of the seven-day plan.
 const MAX_CHARS = 1000;
+
+if (LINES.length !== 8) {
+  throw new Error(`entry must have 8 lines (intro + 7 days), got ${LINES.length}`);
+}
 
 const chars = [...ENTRY];
 if (chars.length < 1 || chars.length > MAX_CHARS) {
